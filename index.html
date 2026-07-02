@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MindCare is a mental wellness platform providing emotional support resources, mood tracking, and online therapy options.">
+  <meta name="keywords" content="mental health, therapy, mood tracking, anxiety relief, stress management">
+  <meta property="og:title" content="MindCare | Mental Wellness Support">
+  <meta property="og:description" content="Your trusted space for mental wellness, mood support & therapy.">
+  <title>MindCare | Mental Wellness Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">MindCare</div>
+
+    <button class="mobile-menu-btn" onclick="toggleMenu()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; display: none;">☰</button>
+    <nav id="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#mental-health">Mental health</a>
+      <a href="#stress">Stress</a>
+      <a href="#therapy">Therapy</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <button class="login-btn" onclick="window.location.href='login.html'">
+      Login
+    </button>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Build Better Mental Health Every Day</h1>
+
+      <p>
+        Discover personalized emotional assessments, mood tracking,
+        self-help strategies, therapist consultations, and practical
+        psychological resources designed to help you feel stronger.
+      </p>
+
+      <div class="hero-buttons">
+        <button onclick="window.location.href='dashboard.html'">
+          Take Assessment
+        </button>
+
+        <button class="secondary-btn" onclick="scrollToSection('resources')">
+          Explore Resources
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <!-- Replace with your own image -->
+      <img src="images/hero.jpg" alt="Mental Health Support">
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLES -->
+  <section class="featured-section" id="stress">
+    <h2>Featured Mental Wellness Topics</h2>
+
+    <div class="featured-grid">
+
+      <div class="featured-card">
+        <img src="images/stress.jpg" alt="Stress">
+        <h3>Stress Management</h3>
+        <p>Healthy ways to reduce pressure and regain emotional balance.</p>
+      </div>
+
+      <div class="featured-card">
+        <img src="images/anxiety.jpg" alt="Anxiety">
+        <h3>Anxiety Support</h3>
+        <p>Understand anxiety and discover calming strategies.</p>
+      </div>
+
+      <div class="featured-card">
+        <img src="images/sleep.jpg" alt="Sleep">
+        <h3>Sleep & Wellness</h3>
+        <p>Improve sleep habits for better mental resilience.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DAILY SUPPORT -->
+  <section class="support-section" id="mental-health">
+    <div class="support-text">
+      <h2>Daily Emotional Check-In</h2>
+
+      <p>
+        MindCare helps you assess your mood, analyze emotional patterns,
+        and receive tailored suggestions including breathing exercises,
+        motivation, journaling, and therapist support.
+      </p>
+
+      <button onclick="window.location.href='dashboard.html'">
+        Start Today
+      </button>
+    </div>
+
+    <div class="support-image">
+      <img src="images/checkin.jpg" alt="Daily Check In">
+    </div>
+  </section>
+
+  <!-- THERAPY SECTION -->
+  <section class="therapy-section" id="therapy">
+    <div class="therapy-image">
+      <img src="images/therapy.jpg" alt="Therapist">
+    </div>
+
+    <div class="therapy-text">
+      <h2>Talk to a Licensed Therapist</h2>
+
+      <p>
+        Book secure online therapy sessions, receive emotional guidance,
+        and connect with trusted professionals based on your needs.
+      </p>
+
+      <button onclick="alert('Our booking system is currently being integrated. Please contact us below or check back soon!')">Book Consultation</button>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="resources-section" id="resources">
+    <h2>Self-Help Resources</h2>
+
+    <div class="resource-list">
+      <div class="resource-item">Breathing Exercises</div>
+      <div class="resource-item">Motivational Quotes</div>
+      <div class="resource-item">Guided Journaling</div>
+      <div class="resource-item">Relaxation Music</div>
+      <div class="resource-item">Mood Analytics</div>
+      <div class="resource-item">Therapy Booking</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2>Stay Connected</h2>
+
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message"></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="formMessage"></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 MindCare | Inspired by evidence-based mental wellness resources.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

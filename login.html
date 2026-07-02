@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindCare | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #221334, #512e81);
+  font-family: 'Nunito', sans-serif;
+}
+.login-container {
+  background: rgba(34, 19, 52, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 45px;
+  border-radius: 24px;
+  border: 1px solid rgba(199,125,255,0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 0 24px rgba(199,125,255,0.12);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+.login-container h2 {
+  margin-bottom: 20px;
+  color: #c77dff;
+}
+.login-container p {
+  margin-bottom: 30px;
+  color: #d1d5db;
+}
+.login-container input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid rgba(199,125,255,0.15);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+.login-container input:focus {
+  border-color: #c77dff;
+  box-shadow: 0 0 0 4px rgba(199,125,255,0.12);
+  background: rgba(255,255,255,0.1);
+}
+.login-container button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  background: rgba(66, 26, 96, 0.75);
+  border: 1px solid rgba(199,125,255,0.15);
+  color: white;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.login-container button:hover {
+  background: rgba(92, 37, 133, 0.95);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 12px rgba(199,125,255,0.35), 0 0 24px rgba(199,125,255,0.22), 0 8px 20px rgba(66,26,96,0.35);
+}
+.back-link {
+  display: block;
+  margin-top: 20px;
+  color: #c77dff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: 0.3s ease;
+}
+.back-link:hover {
+  color: white;
+  text-shadow: 0 0 8px rgba(199,125,255,0.25);
+}
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Welcome Back</h2>
+    <p>Sign in to continue your mental wellness journey.</p>
+  <form onsubmit="loginUser(event)">
+  <input type="email" id="email" placeholder="Email Address" required>
+  <input type="password" placeholder="Password" required>
+  <button type="submit">Sign In</button>
+</form>
+
+<script>
+function loginUser(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+
+  // Save logged-in user
+  localStorage.setItem("mindcare_loggedInUser", email);
+
+  // If user has no journal yet, create one
+  if (!localStorage.getItem("mindcare_moods_" + email)) {
+    localStorage.setItem("mindcare_moods_" + email, JSON.stringify([]));
+  }
+
+  window.location.href = "dashboard.html";
+}
+</script>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+
+</body>
+</html>
